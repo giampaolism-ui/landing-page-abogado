@@ -49,7 +49,7 @@ export default function Navbar() {
       <div className="w-full px-4 md:px-6">
         <div className="flex items-center justify-between">
           <a
-            href="#inicio"
+            href={isHome ? "#inicio" : "/#inicio"}
             className="group flex items-center gap-3 leading-none"
             aria-label="Giampaoli Business and Law"
           >
@@ -69,14 +69,14 @@ export default function Navbar() {
             {navLinks.map((link) => (
               <a
                 key={link.href}
-                href={link.href}
+                href={isHome ? link.href : `/${link.href}`}
                 className="link-underline text-[12.5px] font-medium uppercase tracking-[0.22em] text-white/100 transition-colors duration-300 hover:text-white"
               >
                 {link.label}
               </a>
             ))}
             <Link
-              to={{ pathname, search: '', hash: '#contacto' }}
+              to={{ pathname: '/', search: '', hash: '#contacto' }}
               className="btn-heartbeat inline-flex items-center gap-2 whitespace-nowrap bg-white px-5 py-3 text-[12.5px] font-semibold uppercase tracking-[0.22em] text-brand transition-all duration-300 hover:bg-white/90"
             >
               Conversemos
@@ -104,7 +104,7 @@ export default function Navbar() {
           {navLinks.map((link) => (
             <a
               key={link.href}
-              href={link.href}
+              href={isHome ? link.href : `/${link.href}`}
               onClick={() => setOpen(false)}
               className="border-b border-white/10 py-3 text-sm font-medium uppercase tracking-[0.15em] text-white/100 transition-colors hover:text-white"
             >
@@ -112,7 +112,7 @@ export default function Navbar() {
             </a>
           ))}
           <Link
-            to={{ pathname, search: '', hash: '#contacto' }}
+            to={{ pathname: '/', search: '', hash: '#contacto' }}
             onClick={() => setOpen(false)}
             className="btn-heartbeat mt-3 inline-flex items-center justify-center gap-2 bg-white py-4 text-center text-sm font-semibold uppercase tracking-[0.15em] text-brand transition-colors hover:bg-white/90"
           >

@@ -13,17 +13,17 @@ const legalItems = [
     label: 'Política de privacidad',
     description:
       'Tratamiento de datos personales conforme a la Ley 25.326 de Protección de Datos Personales.',
-    href: '#',
+    href: '/privacidad',
   },
   {
     label: 'Política de cookies',
     description: '',
-    href: '#',
+    href: '/cookies',
   },
   {
     label: 'Términos y condiciones de uso del sitio',
     description: '',
-    href: '#',
+    href: '/terminos-de-uso',
   },
   {
     label: 'Información legal',
@@ -40,7 +40,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-6">
           <div className="lg:col-span-4">
             <a
-              href="#inicio"
+              href="/#inicio"
               className="group flex items-center gap-3 leading-none w-fit"
               aria-label="Giampaoli Business and Law"
             >
