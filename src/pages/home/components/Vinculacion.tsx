@@ -50,7 +50,7 @@ export default function Vinculacion() {
         <div className="mt-8 grid gap-6 md:mt-10 lg:grid-cols-12 lg:items-center lg:gap-10">
           <Reveal className="lg:col-span-6">
             <h2 className="max-w-[19ch] font-serif text-4xl font-medium leading-[1.04] text-ink-soft md:text-6xl">
-              Cinco formas de trabajar con <span className="text-brand">GBL.</span>
+              Cinco formas de <span className="italic text-brand">trabajar</span> con GBL.
             </h2>
           </Reveal>
           <Reveal delay={120} className="lg:col-span-6">

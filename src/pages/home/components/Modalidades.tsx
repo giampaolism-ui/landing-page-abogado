@@ -39,8 +39,10 @@ export default function Modalidades() {
             </span>
           </div>
           <h2 className="contratacion-heading text-4xl font-medium leading-[1.04] text-ink-soft md:text-6xl">
-            <span className="block text-balance">Tres modalidades de contratación</span>
-            <span className="block text-brand">con GBL.</span>
+            <span className="block text-balance">
+              Tres modalidades de <span className="italic text-brand">contratación</span>
+            </span>
+            <span className="block">con GBL.</span>
           </h2>
           <span className="mt-7 block h-0.5 w-16 bg-brand" aria-hidden="true" />
           <p className="mt-6 text-base font-light leading-relaxed text-ink-gray md:text-lg">
