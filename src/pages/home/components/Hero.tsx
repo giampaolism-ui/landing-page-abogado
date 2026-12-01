@@ -42,8 +42,8 @@ export default function Hero() {
                 Expertise que impulsa
               </span>
               <span className={`${line} ${base} ${fade}`} style={{ transitionDelay: '300ms' }}>
-                <span className="italic font-normal text-brand-light">Resultados</span>
-                <span className="text-brand-light">.</span>
+                <span className="italic font-normal text-brand-100">Resultados</span>
+                <span className="text-brand-100">.</span>
               </span>
             </h1>
 
@@ -52,7 +52,7 @@ export default function Hero() {
               className={`mt-[clamp(1rem,2.5dvh,2.75rem)] max-w-[54rem] ${base} ${fade}`}
               style={{ transitionDelay: '440ms' }}
             >
-              <p className="text-sm font-light leading-relaxed text-warm md:text-base">
+              <p className="text-sm font-normal leading-relaxed text-warm md:text-base">
                 Una firma que integra diversas áreas de servicios profesionales bajo una
                 misma estructura, para que cada empresa gestione su negocio, de principio a fin, con
                 un solo interlocutor en lugar de coordinar proveedores dispersos.
@@ -91,7 +91,7 @@ export default function Hero() {
                 key={d.number}
                 className="flex items-center gap-2 text-[11.04px] uppercase tracking-[0.28em] text-warm"
               >
-                <span className="text-brand-light">{d.number}</span>
+                <span className="text-brand-200">{d.number}</span>
                 <span>{d.label}</span>
               </li>
             ))}
