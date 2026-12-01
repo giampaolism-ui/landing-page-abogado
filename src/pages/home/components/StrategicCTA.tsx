@@ -46,7 +46,7 @@ export default function StrategicCTA() {
             <br />
             una decisión importante
             <br />
-            para tu <span className="italic text-white/95">negocio?</span>
+            para tu <span className="italic text-white">negocio?</span>
           </h2>
         </Reveal>
 

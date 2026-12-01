@@ -52,7 +52,7 @@ function LegalPageLayout({ title, documentId, children }: { title: string; docum
       <Navbar />
       <main className="legal-main">
         <div className="legal-container">
-          <nav className="legal-breadcrumb" aria-label="Breadcrumb">
+          <nav className="legal-breadcrumb" aria-label="Ruta de navegación">
             <Link to="/">{t('legalHome')}</Link><span aria-hidden="true"> / </span>
             <span>{t('legalInformation')}</span><span aria-hidden="true"> / </span><span aria-current="page">{title}</span>
           </nav>

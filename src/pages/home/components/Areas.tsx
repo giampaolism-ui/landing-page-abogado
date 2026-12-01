@@ -10,7 +10,7 @@ export default function Areas() {
         <Reveal>
           <div className="flex items-center gap-4">
             <span className="h-px w-10 bg-warm/50"></span>
-            <span className="text-[12.5px] tracking-[0.35em] uppercase text-warm/75">
+            <span className="text-[12.5px] tracking-[0.35em] uppercase text-warm">
               Áreas de expertise
             </span>
           </div>
@@ -25,7 +25,7 @@ export default function Areas() {
             </h2>
           </Reveal>
           <Reveal delay={150} className="lg:col-span-5 flex lg:items-end">
-            <p className="text-base md:text-lg text-warm/90 font-light leading-relaxed lg:pb-2">
+            <p className="text-base md:text-lg text-warm font-light leading-relaxed lg:pb-2">
               Cada área trabaja de forma coordinada con las demás para que ninguna decisión de tu
               empresa quede resuelta de forma aislada.
             </p>
@@ -50,18 +50,18 @@ export default function Areas() {
                 </div>
 
                 <div className="flex flex-1 flex-col p-7 md:p-9">
-                  <h3 className="font-serif text-3xl md:text-4xl font-medium text-brand-900">
+                  <h3 className="font-serif text-3xl md:text-4xl font-medium text-ink-soft">
                     {area.name}
                   </h3>
                   <span className="mt-4 block h-px w-14 bg-brand"></span>
-                  <p className="mt-5 text-sm md:text-base text-brand-900/85 font-light leading-relaxed">
+                  <p className="mt-5 text-sm md:text-base text-ink-charcoal font-light leading-relaxed">
                     {area.description}
                   </p>
 
                   {area.name === 'Legal' ? (
                     <details className="mt-6 border-y border-brand/25 py-3">
                       <summary className="cursor-pointer text-[12.5px] font-semibold uppercase tracking-[0.15em] text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand">Ver ramas</summary>
-                      <ul className="mt-4 grid grid-cols-1 gap-3 text-sm text-brand-900/85">
+                      <ul className="mt-4 grid grid-cols-1 gap-3 text-sm text-ink-charcoal">
                         {area.fields.map((field) => (
                           <li key={field} className="flex items-start gap-3"><span aria-hidden="true" className="text-brand">•</span>{field}</li>
                         ))}
@@ -72,7 +72,7 @@ export default function Areas() {
                     {area.fields.map((field) => (
                       <span
                         key={field}
-                        className="text-[11.5px] tracking-[0.08em] uppercase text-brand-900/75 border border-brand-900/15 px-3 py-1.5 transition-colors duration-300 group-hover:border-brand/40"
+                        className="text-[11.5px] tracking-[0.08em] uppercase text-ink-gray border border-brand-900/15 px-3 py-1.5 transition-colors duration-300 group-hover:border-brand/40"
                       >
                         {field}
                       </span>
@@ -80,7 +80,7 @@ export default function Areas() {
                   </div>
                   )}
 
-                  <p className="mt-auto pt-6 font-serif italic text-sm text-brand-900/85">
+                  <p className="mt-auto pt-6 font-serif italic text-sm text-ink-charcoal">
                     {area.concepts}
                   </p>
                   <Link

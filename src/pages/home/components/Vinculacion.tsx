@@ -13,7 +13,7 @@ const modos = [
     icon: 'ri-share-forward-line',
     title: 'Tercerización de tareas o servicios',
     description:
-      'La empresa delega en GBL la gestión completa de una o más de sus áreas internas —legal, contable, notarial o financiera—, sin necesidad de sostener esa estructura puertas adentro ni de coordinar personalmente a distintos prestadores. GBL asume la responsabilidad operativa del área tercerizada como si formara parte de la propia organización del cliente, manteniendo su autonomía e independencia. Aplica tanto a las tareas internas como a los servicios que la empresa ofrece a sus propios clientes.',
+      'La empresa delega en GBL la gestión completa de una o más de sus áreas internas, legal, contable, notarial o financiera, sin necesidad de sostener esa estructura puertas adentro ni de coordinar personalmente a distintos prestadores. GBL asume la responsabilidad operativa del área tercerizada como si formara parte de la propia organización del cliente, manteniendo su autonomía e independencia. Aplica tanto a las tareas internas como a los servicios que la empresa ofrece a sus propios clientes.',
   },
   {
     number: '03',
@@ -31,7 +31,7 @@ export default function Vinculacion() {
         <Reveal>
           <div className="flex items-center gap-4">
             <span className="h-px w-10 bg-brand"></span>
-            <span className="text-[12.5px] tracking-[0.35em] uppercase text-brand-900/70">
+            <span className="text-[12.5px] tracking-[0.35em] uppercase text-ink-gray">
               Modos de vinculación
             </span>
           </div>
@@ -39,7 +39,7 @@ export default function Vinculacion() {
 
         <div className="mt-10 md:mt-14 grid grid-cols-1 lg:grid-cols-12 gap-10">
           <Reveal className="lg:col-span-7">
-            <h2 className="font-serif font-medium text-4xl md:text-6xl leading-[1.04] text-brand-900">
+            <h2 className="font-serif font-medium text-4xl md:text-6xl leading-[1.04] text-ink-soft">
               No hay una única
               <br />
               <span className="italic text-brand">forma de trabajo</span>{' '}
@@ -47,7 +47,7 @@ export default function Vinculacion() {
             </h2>
           </Reveal>
           <Reveal delay={150} className="lg:col-span-5 flex lg:items-end">
-            <p className="text-base md:text-lg text-brand-900/85 font-light leading-relaxed lg:pb-2">
+            <p className="text-base md:text-lg text-ink-charcoal font-light leading-relaxed lg:pb-2">
               El vínculo se adapta a la necesidad concreta de cada cliente y puede sostenerse en el
               tiempo o resolverse en una única intervención.
             </p>
@@ -67,10 +67,10 @@ export default function Vinculacion() {
                     {modo.number}
                   </span>
                 </div>
-                <h3 className="mt-7 font-serif text-2xl font-medium text-brand-900">
+                <h3 className="mt-7 font-serif text-2xl font-medium text-ink-soft">
                   {modo.title}
                 </h3>
-                <p className="mt-4 text-sm text-brand-900/80 font-light leading-relaxed">
+                <p className="mt-4 text-sm text-ink-charcoal font-light leading-relaxed">
                   {modo.description}
                 </p>
               </article>

@@ -15,7 +15,7 @@ export default function Banner() {
 
       <div className="relative z-10 h-full w-full px-4 md:px-10 lg:px-16 flex items-center">
         <Reveal>
-          <h2 className="font-serif font-medium text-5xl md:text-7xl lg:text-8xl leading-[1.02] text-brand-900">
+          <h2 className="font-serif font-medium text-5xl md:text-7xl lg:text-8xl leading-[1.02] text-ink-soft">
             Anticipar.
             <br />
             Analizar.

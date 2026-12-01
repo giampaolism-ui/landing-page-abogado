@@ -29,14 +29,6 @@ export default function Hero() {
       <div className="relative z-10 flex min-h-[100dvh] w-full items-center">
         <div className="w-full px-6 pt-[clamp(7rem,14dvh,9rem)] pb-[clamp(4rem,8dvh,7rem)] md:px-10 lg:px-16">
           <div className="max-w-[62rem]">
-            {/* Eyebrow */}
-            <div className={`flex items-center gap-4 ${base} ${fade}`}>
-              <span className="h-px w-10 bg-brand-light"></span>
-              <span className="text-[11.5px] font-medium uppercase tracking-[0.42em] text-warm/95 md:text-[12.5px]">
-                Giampaoli · Business &amp; Law
-              </span>
-            </div>
-
             <span
               className={`mt-[clamp(0.75rem,2dvh,1.5rem)] block w-fit max-w-full rounded-none bg-brand px-2 py-1 text-[11.5px] font-medium uppercase tracking-[0.36em] text-white md:text-[12.5px] ${base} ${fade}`}
               style={{ transitionDelay: '80ms' }}
@@ -60,17 +52,16 @@ export default function Hero() {
               className={`mt-[clamp(1rem,2.5dvh,2.75rem)] max-w-[54rem] ${base} ${fade}`}
               style={{ transitionDelay: '440ms' }}
             >
-              <p className="text-sm font-light leading-relaxed text-warm/90 md:text-base">
-                Una firma que integra diversas áreas de servicios profesionales —{' '}
-                <span className="text-warm">Legal, Contable, Notarial y Financiera</span> — bajo una
+              <p className="text-sm font-light leading-relaxed text-warm md:text-base">
+                Una firma que integra diversas áreas de servicios profesionales bajo una
                 misma estructura, para que cada empresa gestione su negocio, de principio a fin, con
                 un solo interlocutor en lugar de coordinar proveedores dispersos.
               </p>
               <p className="mt-[clamp(0.75rem,2dvh,1.5rem)] text-lg font-medium italic leading-relaxed text-white md:text-2xl">
                 «La fragmentación tiene un costo. La integración un resultado.»
               </p>
-              <p className="mt-[clamp(0.75rem,1.5dvh,1.25rem)] text-[12.5px] font-medium uppercase tracking-[0.24em] text-warm/70">
-                Rosario · Alcance a todo el país y la región sur del continente
+              <p className="mt-[clamp(0.75rem,1.5dvh,1.25rem)] text-[12.5px] font-medium uppercase tracking-[0.24em] text-warm">
+                Alcance a todo el país
               </p>
             </div>
 
@@ -98,7 +89,7 @@ export default function Hero() {
             {disciplines.map((d) => (
               <li
                 key={d.number}
-                className="flex items-center gap-2 text-[11.5px] uppercase tracking-[0.28em] text-warm/60"
+                className="flex items-center gap-2 text-[11.5px] uppercase tracking-[0.28em] text-warm"
               >
                 <span className="text-brand-light">{d.number}</span>
                 <span>{d.label}</span>

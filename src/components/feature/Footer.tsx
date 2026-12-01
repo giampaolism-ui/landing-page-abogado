@@ -9,28 +9,9 @@ const mercosur = [
 ];
 
 const legalItems = [
-  {
-    label: 'Política de privacidad',
-    description:
-      'Tratamiento de datos personales conforme a la Ley 25.326 de Protección de Datos Personales.',
-    href: '/privacidad',
-  },
-  {
-    label: 'Política de cookies',
-    description: '',
-    href: '/cookies',
-  },
-  {
-    label: 'Términos y condiciones de uso del sitio',
-    description: '',
-    href: '/terminos-de-uso',
-  },
-  {
-    label: 'Información legal',
-    description:
-      'La fórmula habitual es que el contenido es informativo, no constituye asesoramiento profesional y no genera relación profesional hasta la contratación. Para el análisis de un caso concreto, contactar al equipo de GBL a través de los canales indicados.',
-    href: '#',
-  },
+  { label: 'Política de privacidad', href: '/privacidad' },
+  { label: 'Política de cookies', href: '/cookies' },
+  { label: 'Términos y condiciones de uso del sitio', href: '/terminos-de-uso' },
 ];
 
 export default function Footer() {
@@ -55,16 +36,16 @@ export default function Footer() {
                 className="h-6 w-auto object-contain transition-transform duration-500 md:h-8 group-hover:scale-[1.02]"
               />
             </a>
-            <p className="mt-4 text-sm text-warm/90 max-w-xs leading-relaxed">
-              Rosario, Santa Fe, Argentina — con alcance a todo el país y la región sur del continente.
+            <p className="mt-4 text-sm text-warm max-w-xs leading-relaxed">
+              Alcance a todo el país y región sur del continente.
             </p>
           </div>
 
           <div className="lg:col-span-4">
-            <h4 className="text-[12.5px] font-semibold tracking-[0.2em] uppercase text-warm/60 mb-3">
+            <h4 className="text-[12.5px] font-semibold tracking-[0.2em] uppercase text-warm mb-3">
               Horario de atención
             </h4>
-            <p className="text-sm text-warm/90 leading-relaxed">
+            <p className="text-sm text-warm leading-relaxed">
               Lunes a viernes, de 8 a 18 h (hora de Argentina, UTC−3”). Para consultas realizadas
               desde otros husos horarios, la respuesta se procesa dentro de nuestro horario habitual,
               salvo que se trate de una urgencia.
@@ -72,11 +53,11 @@ export default function Footer() {
 
             <div className="mt-4 inline-flex items-center gap-3 border border-warm/25 rounded-full pl-3 pr-4 py-2">
               <span className="w-2 h-2 rounded-full bg-brand-light animate-pulse"></span>
-              <span className="text-[11px] tracking-[0.18em] uppercase text-warm/70">
+              <span className="text-[11px] tracking-[0.18em] uppercase text-warm">
                 Hora local en Argentina
               </span>
               <span className="text-sm font-semibold text-warm">
-                <LocalClock /> <span className="text-warm/70 font-medium">ART · UTC-3</span>
+                <LocalClock /> <span className="text-warm font-medium">ART · UTC-3</span>
               </span>
             </div>
 
@@ -86,10 +67,10 @@ export default function Footer() {
           </div>
 
           <div className="lg:col-span-4">
-            <h4 className="text-[12.5px] font-semibold tracking-[0.2em] uppercase text-warm/60 mb-3">
+            <h4 className="text-[12.5px] font-semibold tracking-[0.2em] uppercase text-warm mb-3">
               Alcance internacional
             </h4>
-            <p className="text-sm text-warm/90 leading-relaxed">
+            <p className="text-sm text-warm leading-relaxed">
               Acompañamos a empresas de toda la región sur del continente.
             </p>
             <ul className="mt-4 flex flex-wrap items-center gap-3">
@@ -111,10 +92,10 @@ export default function Footer() {
         </div>
 
         <div className="mt-8 pt-6 border-t border-warm/20">
-          <h4 className="text-[12.5px] font-semibold tracking-[0.2em] uppercase text-warm/60 mb-4">
+          <h4 className="text-[12.5px] font-semibold tracking-[0.2em] uppercase text-warm mb-4">
             Legal
           </h4>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-5">
+          <div className="flex flex-wrap items-start gap-x-8 gap-y-4">
             {legalItems.map((item) => (
               <div key={item.label}>
                 <a
@@ -123,16 +104,13 @@ export default function Footer() {
                 >
                   {item.label}
                 </a>
-                {item.description && (
-                  <p className="mt-2 text-xs text-warm/70 leading-relaxed">{item.description}</p>
-                )}
               </div>
             ))}
           </div>
         </div>
 
         <div className="mt-7 pt-5 border-t border-warm/20">
-          <p className="text-xs text-warm/70">
+          <p className="text-xs text-warm">
             © 2026 Giampaoli: business &amp; law. Todos los derechos reservados.
           </p>
         </div>

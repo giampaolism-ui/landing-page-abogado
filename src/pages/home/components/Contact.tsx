@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useLocation } from 'react-router-dom';
 import Reveal from '@/components/base/Reveal';
 import Recaptcha, { type RecaptchaHandle } from '@/components/base/Recaptcha';
+import './contact.css';
 
 const areaOptions = [
   'Contable',
@@ -73,7 +74,7 @@ export default function Contact() {
 
     if (location.hash === '#contacto') {
       const frame = requestAnimationFrame(() => {
-        areaRef.current?.closest('form')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
       return () => cancelAnimationFrame(frame);
     }
@@ -185,70 +186,39 @@ export default function Contact() {
   };
 
   return (
-    <section id="contacto" className="bg-white w-full">
-      <div className="w-full px-4 md:px-10 lg:px-16 py-20 md:py-28">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
-          <div className="lg:col-span-5">
-            <Reveal>
-              <div className="flex items-center gap-4">
-                <span className="h-px w-10 bg-brand"></span>
-                <span className="text-[12.5px] tracking-[0.35em] uppercase text-brand-900/70">
-                  Vías de contacto
-                </span>
+    <section id="contacto" className="contact-section">
+      <div className="contact-hero">
+        <div className="contact-hero-inner">
+          <div className="contact-eyebrow"><span /> Contacto</div>
+          <h2>Conversemos<span>.</span></h2>
+          <p>Contanos brevemente qué decisión, proyecto o desafío estás evaluando. Nuestro equipo te responderá a la brevedad.</p>
+        </div>
+      </div>
+      <div className="contact-layout">
+        <aside className="contact-sidebar">
+          <div className="contact-feature">
+            <i className="ri-chat-3-line" aria-hidden="true"></i>
+            <h3>Conversemos sobre tu proyecto</h3>
+            <p>Contactanos para coordinar una conversación con nuestro equipo.</p>
+            <a href="https://wa.me/5493416920444">Contactar por WhatsApp <span aria-hidden="true">→</span></a>
+          </div>
+          <div className="contact-channels">
+            <h3>Otros canales de contacto</h3>
+            {contactChannels.map((c) => (
+              <div className="contact-channel" key={c.label}>
+                <span className="contact-channel-icon"><i className={c.icon} aria-hidden="true"></i></span>
+                <div><p className="contact-channel-label">{c.label}</p><a href={c.href}>{c.value}</a><p>{c.description}</p></div>
               </div>
-            </Reveal>
-
-            <Reveal className="mt-10">
-              <h2 className="font-serif font-medium text-[clamp(2rem,9vw,3rem)] md:text-6xl lg:text-7xl text-brand-900">
-                Conversemos<span className="text-brand">.</span>
-              </h2>
-            </Reveal>
-
-            <Reveal delay={100} className="mt-6">
-              <p className="text-base md:text-lg text-brand-900/85 font-light leading-relaxed max-w-md">
-                Contanos brevemente qué decisión, proyecto o desafío estás
-                evaluando.
-              </p>
-            </Reveal>
-
-            <div className="mt-12 space-y-6">
-              {contactChannels.map((c, i) => (
-                <Reveal key={c.label} delay={i * 100}>
-                  <div className="border border-brand-900/12 bg-brand-50/50 p-6 md:p-7">
-                    <div className="flex items-center gap-4">
-                      <span className="w-11 h-11 flex items-center justify-center border border-brand-900/15 text-brand">
-                        <i className={`${c.icon} text-lg`}></i>
-                      </span>
-
-                      <div>
-                        <p className="text-[11.5px] tracking-[0.2em] uppercase text-brand-900/70">
-                          {c.label}
-                        </p>
-                        <p className="text-sm text-brand-900 mt-1">
-                          {c.value}
-                        </p>
-                      </div>
-                    </div>
-
-                    <p className="mt-4 text-sm text-brand-900/80 font-light leading-relaxed">
-                      {c.description}
-                    </p>
-
-                    <a
-                      href={c.href}
-                      className="mt-5 inline-flex items-center gap-3 whitespace-nowrap bg-brand text-white text-[12.5px] font-semibold tracking-[0.2em] uppercase px-6 py-3 hover:bg-brand-dark transition-colors duration-300"
-                    >
-                      {c.cta}
-                      <span>→</span>
-                    </a>
-                  </div>
-                </Reveal>
-              ))}
+            ))}
+            <div className="contact-channel">
+              <span className="contact-channel-icon"><i className="ri-map-pin-line" aria-hidden="true"></i></span>
+              <div><p className="contact-channel-label">Ubicación</p><strong>Rosario, Santa Fe – Argentina</strong></div>
             </div>
           </div>
-
-          <div className="lg:col-span-7">
-            <Reveal delay={150}>
+        </aside>
+        <div className="contact-form-column">
+          <div className="contact-form-card">
+            <div className="contact-form-heading"><div><span className="contact-heading-line"/><h3>Envianos tu consulta</h3></div></div>
               <form
                 name="contacto"
                 method="POST"
@@ -270,7 +240,7 @@ export default function Contact() {
                   const phone = document.getElementById('telefono') as HTMLInputElement | null;
                   phone?.setCustomValidity('');
                 }}
-                className="w-full scroll-mt-28"
+                className="contact-form w-full scroll-mt-28"
                 noValidate={false}
               >
                 <p className="mb-6 text-xs text-brand-900/80">Los campos con * son obligatorios. Los demás son opcionales.</p>
@@ -512,7 +482,7 @@ export default function Contact() {
                   </p>
                 )}
               </form>
-            </Reveal>
+          </div>
 
             <Reveal delay={200} className="mt-14">
               <div className="flex items-center gap-4">
@@ -538,7 +508,6 @@ export default function Contact() {
                 ))}
               </div>
             </Reveal>
-          </div>
         </div>
       </div>
     </section>
