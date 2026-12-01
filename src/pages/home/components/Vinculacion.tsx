@@ -62,15 +62,15 @@ export default function Vinculacion() {
         </div>
 
         <div className="vinculacion-modos">
-          {modos.map(({ icon: Icon, title, description }) => (
-            <article key={title} className="vinculacion-modo">
+          {modos.map(({ icon: Icon, title, description }, index) => (
+            <Reveal as="article" key={title} className="vinculacion-modo" sequenceIndex={index}>
               <span className="vinculacion-icon">
                 <Icon strokeWidth={1.5} aria-hidden="true" />
               </span>
               <h3 className="text-2xl font-medium md:text-3xl">{title}</h3>
               <span className="vinculacion-rule" aria-hidden="true" />
               <p className="text-sm font-light leading-relaxed md:text-base">{description}</p>
-            </article>
+            </Reveal>
           ))}
         </div>
       </div>

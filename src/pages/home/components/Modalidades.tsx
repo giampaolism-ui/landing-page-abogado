@@ -52,15 +52,15 @@ export default function Modalidades() {
         </Reveal>
 
         <div className="contratacion-options">
-          {modalidades.map(({ icon: Icon, title, subtitle, description }) => (
-            <article key={title} className="contratacion-option">
+          {modalidades.map(({ icon: Icon, title, subtitle, description }, index) => (
+            <Reveal as="article" key={title} className="contratacion-option" sequenceIndex={index}>
               <Icon className="contratacion-icon" strokeWidth={1.5} aria-hidden="true" />
               <div className="contratacion-copy">
                 <h3 className="text-2xl font-medium md:text-3xl">{title}</h3>
                 <p className="contratacion-subtitle text-sm" lang="en">{subtitle}</p>
                 <p className="contratacion-description text-sm font-light leading-relaxed md:text-base">{description}</p>
               </div>
-            </article>
+            </Reveal>
           ))}
         </div>
       </div>
