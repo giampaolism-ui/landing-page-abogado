@@ -3,7 +3,7 @@ import ZoomImage from '@/components/base/ZoomImage';
 
 export default function Banner() {
   return (
-    <section className="relative w-full h-[420px] md:h-[560px] overflow-hidden bg-warm">
+    <section className="relative w-full h-[300px] md:h-[420px] overflow-hidden bg-warm">
       <div className="absolute inset-0">
         <ZoomImage
           src="/images/banner-institucional.jpg"
@@ -13,9 +13,9 @@ export default function Banner() {
         <div className="absolute inset-0 bg-gradient-to-r from-brand-50/90 via-brand-50/50 to-brand-50/90"></div>
       </div>
 
-      <div className="relative z-10 h-full w-full px-4 md:px-10 lg:px-16 flex items-center">
+      <div className="relative z-10 h-full site-container flex items-center">
         <Reveal>
-          <h2 className="font-serif font-medium text-5xl md:text-7xl lg:text-8xl leading-[1.02] text-ink-soft">
+          <h2 className="font-serif font-medium text-4xl md:text-6xl lg:text-7xl leading-[1.02] text-ink-soft">
             Anticipar.
             <br />
             Analizar.

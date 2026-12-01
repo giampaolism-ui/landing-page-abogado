@@ -17,7 +17,7 @@ const legalItems = [
 export default function Footer() {
   return (
     <footer id="site-footer" className="bg-brand text-warm">
-      <div className="w-full px-4 md:px-10 lg:px-16 py-10 md:py-14">
+      <div className="site-container py-10 md:py-14">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-6">
           <div className="lg:col-span-4">
             <a
@@ -37,23 +37,23 @@ export default function Footer() {
               />
             </a>
             <p className="mt-4 text-sm text-warm max-w-xs leading-relaxed">
-              Alcance a todo el país y región sur del continente.
+              Presencia en todo el país. Proyección internacional.
             </p>
           </div>
 
           <div className="lg:col-span-4">
-            <h4 className="text-[12.5px] font-semibold tracking-[0.2em] uppercase text-warm mb-3">
+            <h4 className="text-[12px] font-semibold tracking-[0.2em] uppercase text-warm mb-3">
               Horario de atención
             </h4>
             <p className="text-sm text-warm leading-relaxed">
-              Lunes a viernes, de 8 a 18 h (hora de Argentina, UTC−3”). Para consultas realizadas
+              Lunes a viernes, de 8 a 18 h (hora de Argentina, UTC−3). Para consultas realizadas
               desde otros husos horarios, la respuesta se procesa dentro de nuestro horario habitual,
               salvo que se trate de una urgencia.
             </p>
 
             <div className="mt-4 inline-flex items-center gap-3 border border-warm/25 rounded-full pl-3 pr-4 py-2">
               <span className="w-2 h-2 rounded-full bg-brand-light animate-pulse"></span>
-              <span className="text-[11px] tracking-[0.18em] uppercase text-warm">
+              <span className="text-[10.56px] tracking-[0.18em] uppercase text-warm">
                 Hora local en Argentina
               </span>
               <span className="text-sm font-semibold text-warm">
@@ -67,7 +67,7 @@ export default function Footer() {
           </div>
 
           <div className="lg:col-span-4">
-            <h4 className="text-[12.5px] font-semibold tracking-[0.2em] uppercase text-warm mb-3">
+            <h4 className="text-[12px] font-semibold tracking-[0.2em] uppercase text-warm mb-3">
               Alcance internacional
             </h4>
             <p className="text-sm text-warm leading-relaxed">
@@ -92,7 +92,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-8 pt-6 border-t border-warm/20">
-          <h4 className="text-[12.5px] font-semibold tracking-[0.2em] uppercase text-warm mb-4">
+          <h4 className="text-[12px] font-semibold tracking-[0.2em] uppercase text-warm mb-4">
             Legal
           </h4>
           <div className="flex flex-wrap items-start gap-x-8 gap-y-4">

@@ -13,6 +13,7 @@ html {
 
 body {
   font-family: 'Raleway', system-ui, sans-serif;
+  font-size: 0.96rem;
   background-color: #ffffff;
   color: #111111;
   -webkit-font-smoothing: antialiased;
@@ -28,6 +29,20 @@ body {
   overflow: hidden !important;
   opacity: 0 !important;
   pointer-events: none !important;
+}
+
+.site-container {
+  width: min(100%, calc(50% + 44rem));
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 3.5vw, 3.5rem);
+}
+
+.home-section-space {
+  padding-block: clamp(3.5rem, 6vw, 6rem);
+}
+
+.home-feature-card {
+  box-shadow: 0 5px 12px -6px rgb(38 8 13 / 20%), 0 18px 34px -16px rgb(38 8 13 / 35%);
 }
 
 /* Reveal-on-scroll */

@@ -6,17 +6,17 @@ import { Link } from 'react-router-dom';
 export default function Areas() {
   return (
     <section id="areas" className="brand-texture w-full">
-      <div className="w-full px-4 md:px-10 lg:px-16 py-20 md:py-28">
+      <div className="site-container home-section-space">
         <Reveal>
           <div className="flex items-center gap-4">
             <span className="h-px w-10 bg-warm/50"></span>
-            <span className="text-[12.5px] tracking-[0.35em] uppercase text-warm">
+            <span className="text-[12px] tracking-[0.35em] uppercase text-warm">
               Áreas de expertise
             </span>
           </div>
         </Reveal>
 
-        <div className="mt-10 md:mt-14 grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div className="mt-8 md:mt-10 grid grid-cols-1 lg:grid-cols-12 gap-10">
           <Reveal className="lg:col-span-7">
             <h2 className="font-serif font-medium text-4xl md:text-6xl leading-[1.04] text-warm">
               Cuatro disciplinas,
@@ -32,11 +32,11 @@ export default function Areas() {
           </Reveal>
         </div>
 
-        <div className="mt-12 md:mt-16 grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
+        <div className="mt-12 md:mt-12 grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
           {areas.map((area, i) => (
             <Reveal key={area.number} delay={(i % 2) * 120}>
-              <article className="group h-full flex flex-col bg-white border border-brand-900/10">
-                <div className="relative overflow-hidden w-full aspect-[16/9] bg-brand-100">
+              <article className="home-feature-card group h-full flex flex-col bg-white border border-brand-900/10">
+                <div className="relative overflow-hidden w-full aspect-[16/9] max-h-[22rem] bg-brand-100">
                   <ZoomImage
                     src={area.image}
                     alt={`Área ${area.name}`}
@@ -49,8 +49,8 @@ export default function Areas() {
                   </span>
                 </div>
 
-                <div className="flex flex-1 flex-col p-7 md:p-9">
-                  <h3 className="font-serif text-3xl md:text-4xl font-medium text-ink-soft">
+                <div className="flex flex-1 flex-col p-5 md:p-7">
+                  <h3 className="font-serif text-2xl md:text-3xl font-medium text-ink-soft">
                     {area.name}
                   </h3>
                   <span className="mt-4 block h-px w-14 bg-brand"></span>
@@ -60,7 +60,7 @@ export default function Areas() {
 
                   {area.name === 'Legal' ? (
                     <details className="mt-6 border-y border-brand/25 py-3">
-                      <summary className="cursor-pointer text-[12.5px] font-semibold uppercase tracking-[0.15em] text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand">Ver ramas</summary>
+                      <summary className="cursor-pointer text-[12px] font-semibold uppercase tracking-[0.15em] text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand">Ver ramas</summary>
                       <ul className="mt-4 grid grid-cols-1 gap-3 text-sm text-ink-charcoal">
                         {area.fields.map((field) => (
                           <li key={field} className="flex items-start gap-3"><span aria-hidden="true" className="text-brand">•</span>{field}</li>
@@ -72,7 +72,7 @@ export default function Areas() {
                     {area.fields.map((field) => (
                       <span
                         key={field}
-                        className="text-[11.5px] tracking-[0.08em] uppercase text-ink-gray border border-brand-900/15 px-3 py-1.5 transition-colors duration-300 group-hover:border-brand/40"
+                        className="text-[11.04px] tracking-[0.08em] uppercase text-ink-gray border border-brand-900/15 px-3 py-1.5 transition-colors duration-300 group-hover:border-brand/40"
                       >
                         {field}
                       </span>
@@ -86,7 +86,7 @@ export default function Areas() {
                   <Link
                     to={`?area=${area.name.toLowerCase()}#contacto`}
                     aria-label={`Consultar por esta área: ${area.name}`}
-                    className="mt-6 inline-flex w-fit max-w-full items-center gap-3 bg-brand px-5 py-3 text-[12.5px] font-semibold uppercase tracking-[0.15em] text-white transition-colors duration-300 hover:bg-brand-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+                    className="mt-6 inline-flex w-fit max-w-full items-center gap-3 bg-brand px-5 py-3 text-[12px] font-semibold uppercase tracking-[0.15em] text-white transition-colors duration-300 hover:bg-brand-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
                   >
                     Consultar por esta área
                     <span aria-hidden="true">→</span>

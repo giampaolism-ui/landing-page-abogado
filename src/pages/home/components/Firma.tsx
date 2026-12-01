@@ -4,24 +4,24 @@ import ZoomImage from '@/components/base/ZoomImage';
 export default function Firma() {
   return (
     <section id="firma" className="bg-white w-full">
-      <div className="w-full px-4 md:px-10 lg:px-16 py-20 md:py-28">
+      <div className="site-container home-section-space">
         <Reveal>
           <div className="flex items-center gap-4">
             <span className="h-px w-10 bg-brand"></span>
-            <span className="text-[12.5px] tracking-[0.35em] uppercase text-ink-gray">
+            <span className="text-[12px] tracking-[0.35em] uppercase text-ink-gray">
               Nosotros
             </span>
           </div>
         </Reveal>
 
-        <Reveal className="mt-10 md:mt-14">
+        <Reveal className="mt-8 md:mt-10">
           <h2 className="font-serif font-medium text-3xl md:text-5xl lg:text-6xl leading-[1.06] text-ink-soft max-w-[60rem]">
             Las empresas no fallan por falta de asesoramiento, sino por falta de
             <span className="italic text-brand"> coordinación.</span>
           </h2>
         </Reveal>
 
-        <div className="mt-14 md:mt-20 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start lg:items-stretch">
+        <div className="mt-14 md:mt-14 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start lg:items-stretch">
           <Reveal className="lg:col-span-5 lg:h-full">
             <div className="group relative overflow-hidden w-full aspect-[4/5] lg:aspect-auto lg:h-full lg:min-h-[520px] bg-brand-100">
               <ZoomImage
@@ -32,7 +32,7 @@ export default function Firma() {
               />
               <div className="absolute inset-0 bg-brand/40"></div>
               <div className="absolute bottom-5 left-5">
-                <span className="text-[11.5px] tracking-[0.3em] uppercase text-white/95">
+                <span className="text-[11.04px] tracking-[0.3em] uppercase text-white/95">
                   Multidisciplinary advisory firm
                 </span>
               </div>

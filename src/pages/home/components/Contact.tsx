@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useLocation } from 'react-router-dom';
 import Reveal from '@/components/base/Reveal';
 import Recaptcha, { type RecaptchaHandle } from '@/components/base/Recaptcha';
+import ContactBooking from './ContactBooking';
 import './contact.css';
 
 const areaOptions = [
@@ -188,20 +189,19 @@ export default function Contact() {
   return (
     <section id="contacto" className="contact-section">
       <div className="contact-hero">
-        <div className="contact-hero-inner">
+        <div className="site-container contact-hero-inner">
           <div className="contact-eyebrow"><span /> Contacto</div>
-          <h2>Conversemos<span>.</span></h2>
-          <p>Contanos brevemente qué decisión, proyecto o desafío estás evaluando. Nuestro equipo te responderá a la brevedad.</p>
+          <h2 className="mt-5 font-serif text-4xl font-medium leading-[1.04] text-ink-soft md:text-6xl">
+            Conversemos<span className="text-brand">.</span>
+          </h2>
+          <p className="mt-4 max-w-xl text-base font-light leading-relaxed text-ink-charcoal md:text-lg">
+            Contanos brevemente qué decisión, proyecto o desafío estás evaluando. Nuestro equipo te responderá a la brevedad.
+          </p>
         </div>
       </div>
-      <div className="contact-layout">
+      <div className="site-container contact-layout">
         <aside className="contact-sidebar">
-          <div className="contact-feature">
-            <i className="ri-chat-3-line" aria-hidden="true"></i>
-            <h3>Conversemos sobre tu proyecto</h3>
-            <p>Contactanos para coordinar una conversación con nuestro equipo.</p>
-            <a href="https://wa.me/5493416920444">Contactar por WhatsApp <span aria-hidden="true">→</span></a>
-          </div>
+          <ContactBooking />
           <div className="contact-channels">
             <h3>Otros canales de contacto</h3>
             {contactChannels.map((c) => (
@@ -214,6 +214,30 @@ export default function Contact() {
               <span className="contact-channel-icon"><i className="ri-map-pin-line" aria-hidden="true"></i></span>
               <div><p className="contact-channel-label">Ubicación</p><strong>Rosario, Santa Fe – Argentina</strong></div>
             </div>
+            <Reveal delay={200} className="mt-6 border-t border-brand-900/15 pt-6">
+              <div className="flex items-center gap-4">
+                <span className="h-px w-10 bg-brand"></span>
+                <span className="text-[12px] tracking-[0.35em] uppercase text-brand-900/70">
+                  Nuestras redes
+                </span>
+              </div>
+
+              <div className="mt-4 flex flex-wrap items-center gap-4">
+                {socials.map((s) => (
+                  <a
+                    key={s.label}
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={s.label}
+                    title={s.label}
+                    className="social-heartbeat w-14 h-14 flex items-center justify-center border border-brand-900/15 text-brand hover:bg-brand hover:text-white transition-colors duration-300 cursor-pointer"
+                  >
+                    <i className={`${s.icon} text-2xl`}></i>
+                  </a>
+                ))}
+              </div>
+            </Reveal>
           </div>
         </aside>
         <div className="contact-form-column">
@@ -248,9 +272,9 @@ export default function Contact() {
                   <div className="flex flex-col gap-2">
                     <label
                       htmlFor="nombre"
-                      className="text-[12.5px] tracking-[0.15em] uppercase text-black"
+                      className="text-[12px] tracking-[0.15em] uppercase text-black"
                     >
-                      Nombre <span aria-hidden="true" className="text-2xl font-bold leading-none text-brand">*</span>
+                      Nombre <span aria-hidden="true" className="text-2xl font-semibold leading-none text-brand">*</span>
                     </label>
 
                     <input
@@ -274,7 +298,7 @@ export default function Contact() {
                   <div className="flex flex-col gap-2">
                     <label
                       htmlFor="empresa"
-                      className="text-[12.5px] tracking-[0.15em] uppercase text-black"
+                      className="text-[12px] tracking-[0.15em] uppercase text-black"
                     >
                       Empresa
                     </label>
@@ -291,9 +315,9 @@ export default function Contact() {
                   <div className="flex flex-col gap-2">
                     <label
                       htmlFor="email"
-                      className="text-[12.5px] tracking-[0.15em] uppercase text-black"
+                      className="text-[12px] tracking-[0.15em] uppercase text-black"
                     >
-                      Email <span aria-hidden="true" className="text-2xl font-bold leading-none text-brand">*</span>
+                      Email <span aria-hidden="true" className="text-2xl font-semibold leading-none text-brand">*</span>
                     </label>
 
                     <input
@@ -315,7 +339,7 @@ export default function Contact() {
                   <div className="flex flex-col gap-2">
                     <label
                       htmlFor="telefono"
-                      className="text-[12.5px] tracking-[0.15em] uppercase text-black"
+                      className="text-[12px] tracking-[0.15em] uppercase text-black"
                     >
                       Teléfono
                     </label>
@@ -345,7 +369,7 @@ export default function Contact() {
 
                 <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div className="flex min-w-0 flex-col gap-2">
-                    <label htmlFor="motivo" className="text-[12.5px] tracking-[0.15em] uppercase text-brand-900/70">Motivo</label>
+                    <label htmlFor="motivo" className="text-[12px] tracking-[0.15em] uppercase text-brand-900/70">Motivo</label>
                     <select id="motivo" name="motivo" defaultValue="" onChange={(e) => setMotivo(e.target.value)} className="w-full border-b border-brand-900/20 bg-transparent py-3 text-sm text-brand-900 focus:outline-none focus:border-brand transition-colors cursor-pointer">
                       <option value="">Seleccioná un motivo</option>
                       <option value="Primera consulta">Primera consulta</option>
@@ -354,7 +378,7 @@ export default function Contact() {
                     </select>
                   </div>
                   <div className="flex min-w-0 flex-col gap-2">
-                    <label htmlFor="tipo-empresa" className="text-[12.5px] tracking-[0.15em] uppercase text-brand-900/70">Tipo de empresa</label>
+                    <label htmlFor="tipo-empresa" className="text-[12px] tracking-[0.15em] uppercase text-brand-900/70">Tipo de empresa</label>
                     <select ref={companyTypeRef} id="tipo-empresa" name="tipo_empresa" defaultValue="" onChange={() => { automaticCompanyType.current = false; }} className="w-full border-b border-brand-900/20 bg-transparent py-3 text-sm text-brand-900 focus:outline-none focus:border-brand transition-colors cursor-pointer">
                       <option value="">Seleccioná un tipo de empresa</option>
                       <option value="MiPyME">MiPyME</option>
@@ -374,7 +398,7 @@ export default function Contact() {
                 <div className="mt-8 flex flex-col gap-2">
                   <label
                     htmlFor="area"
-                    className="text-[12.5px] tracking-[0.15em] uppercase text-brand-900/70"
+                    className="text-[12px] tracking-[0.15em] uppercase text-brand-900/70"
                   >
                     ¿En qué podemos ayudarte?
                   </label>
@@ -402,9 +426,9 @@ export default function Contact() {
                 <div className="mt-8 flex flex-col gap-2">
                   <label
                     htmlFor="mensaje"
-                    className="text-[12.5px] tracking-[0.15em] uppercase text-brand-900/70"
+                    className="text-[12px] tracking-[0.15em] uppercase text-brand-900/70"
                   >
-                    Mensaje <span aria-hidden="true" className="text-2xl font-bold leading-none text-brand">*</span>
+                    Mensaje <span aria-hidden="true" className="text-2xl font-semibold leading-none text-brand">*</span>
                   </label>
 
                   <p id="mensaje-confidencialidad" className="text-xs text-brand-900/80 leading-relaxed">
@@ -461,7 +485,7 @@ export default function Contact() {
                 <button
                   type="submit"
                   disabled={status === 'loading'}
-                  className="mt-8 whitespace-nowrap group inline-flex items-center gap-3 bg-brand text-white text-[14px] font-semibold tracking-[0.2em] uppercase px-8 py-4 hover:bg-brand-dark transition-colors duration-300 disabled:opacity-60"
+                  className="mt-8 whitespace-nowrap group inline-flex items-center gap-3 bg-brand text-white text-[13.44px] font-semibold tracking-[0.2em] uppercase px-8 py-4 hover:bg-brand-dark transition-colors duration-300 disabled:opacity-60"
                 >
                   {status === 'loading' ? 'Enviando...' : 'Enviar consulta'}
                   <span className="transition-transform duration-300 group-hover:translate-x-1">
@@ -483,31 +507,6 @@ export default function Contact() {
                 )}
               </form>
           </div>
-
-            <Reveal delay={200} className="mt-14">
-              <div className="flex items-center gap-4">
-                <span className="h-px w-10 bg-brand"></span>
-                <span className="text-[12.5px] tracking-[0.35em] uppercase text-brand-900/70">
-                  Nuestras redes
-                </span>
-              </div>
-
-              <div className="mt-6 flex items-center gap-4">
-                {socials.map((s) => (
-                  <a
-                    key={s.label}
-                    href={s.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={s.label}
-                    title={s.label}
-                    className="social-heartbeat w-14 h-14 flex items-center justify-center border border-brand-900/15 text-brand hover:bg-brand hover:text-white transition-colors duration-300 cursor-pointer"
-                  >
-                    <i className={`${s.icon} text-2xl`}></i>
-                  </a>
-                ))}
-              </div>
-            </Reveal>
         </div>
       </div>
     </section>
