@@ -50,7 +50,7 @@ export default function Vinculacion() {
         <div className="mt-8 grid gap-6 md:mt-10 lg:grid-cols-12 lg:items-center lg:gap-10">
           <Reveal className="lg:col-span-6">
             <h2 className="max-w-[19ch] font-serif text-4xl font-medium leading-[1.04] text-ink-soft md:text-6xl">
-              Cinco formas de trabajar con <span className="font-semibold text-brand">GBL.</span>
+              Cinco formas de trabajar con <span className="text-brand">GBL.</span>
             </h2>
           </Reveal>
           <Reveal delay={120} className="lg:col-span-6">
@@ -69,7 +69,7 @@ export default function Vinculacion() {
               </span>
               <h3 className="text-2xl font-medium md:text-3xl">{title}</h3>
               <span className="vinculacion-rule" aria-hidden="true" />
-              <p className="text-sm leading-relaxed md:text-base">{description}</p>
+              <p className="text-sm font-light leading-relaxed md:text-base">{description}</p>
             </article>
           ))}
         </div>

@@ -26,8 +26,14 @@ export default function Prestacion() {
     <section id="prestacion" className="prestacion-section w-full scroll-mt-20">
       <div className="site-container">
         <Reveal>
-          <h2 className="prestacion-heading text-4xl font-medium leading-[1.04] md:text-6xl">
-            Modalidades de <span>prestación</span>
+          <div className="flex items-center gap-4">
+            <span className="h-0.5 w-10 shrink-0 bg-brand" aria-hidden="true" />
+            <span className="text-[12px] uppercase tracking-[0.35em] text-ink-gray">
+              Modalidades de prestación
+            </span>
+          </div>
+          <h2 className="mt-8 text-4xl font-medium leading-[1.04] text-ink-soft md:mt-10 md:text-6xl">
+            Cómo trabajamos con nuestros <span className="italic text-brand">clientes</span>.
           </h2>
         </Reveal>
 
@@ -37,7 +43,7 @@ export default function Prestacion() {
               <Icon className="prestacion-icon" strokeWidth={1.5} aria-hidden="true" />
               <div>
                 <h3 className="text-2xl font-medium md:text-3xl">{title}</h3>
-                <p className="text-sm leading-relaxed md:text-base">{description}</p>
+                <p className="text-sm font-light leading-relaxed md:text-base">{description}</p>
               </div>
             </article>
           ))}

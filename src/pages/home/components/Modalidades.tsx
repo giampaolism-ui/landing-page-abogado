@@ -43,7 +43,7 @@ export default function Modalidades() {
             <span className="block text-brand">con GBL.</span>
           </h2>
           <span className="mt-7 block h-0.5 w-16 bg-brand" aria-hidden="true" />
-          <p className="contratacion-intro mt-6 text-base leading-relaxed text-ink-gray md:text-lg">
+          <p className="mt-6 text-base font-light leading-relaxed text-ink-gray md:text-lg">
             Adaptamos las condiciones de contratación a la naturaleza del requerimiento, el alcance
             del trabajo y la dedicación profesional necesaria.
           </p>
@@ -56,7 +56,7 @@ export default function Modalidades() {
               <div className="contratacion-copy">
                 <h3 className="text-2xl font-medium md:text-3xl">{title}</h3>
                 <p className="contratacion-subtitle text-sm" lang="en">{subtitle}</p>
-                <p className="contratacion-description text-sm leading-relaxed md:text-base">{description}</p>
+                <p className="contratacion-description text-sm font-light leading-relaxed md:text-base">{description}</p>
               </div>
             </article>
           ))}

@@ -3,25 +3,6 @@
   background: #fff;
 }
 
-.prestacion-heading {
-  color: #111111;
-}
-
-.prestacion-heading::before {
-  display: block;
-  width: clamp(40px, 5vw, 76px);
-  height: 4px;
-  margin-bottom: 20px;
-  background: #861F2E;
-  content: '';
-}
-
-.prestacion-heading span {
-  display: block;
-  color: #861F2E;
-  font-weight: 600;
-}
-
 .prestacion-options {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

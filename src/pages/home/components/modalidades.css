@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;1,400&family=Montserrat:wght@500&display=swap');
-
 .contratacion-section {
   --contratacion-red: #861F2E;
   --contratacion-rule: rgb(134 31 46 / 20%);
@@ -13,13 +11,7 @@
 
 .contratacion-heading {
   margin-top: clamp(32px, 4vw, 72px);
-  font-family: Montserrat, Raleway, sans-serif;
   letter-spacing: -.025em;
-}
-
-.contratacion-intro,
-.contratacion-copy {
-  font-family: Inter, Raleway, sans-serif;
 }
 
 .contratacion-option {
@@ -70,7 +62,6 @@
 
 .contratacion-copy h3 {
   color: #111111;
-  font-family: Montserrat, Raleway, sans-serif;
   letter-spacing: -.02em;
 }
 
