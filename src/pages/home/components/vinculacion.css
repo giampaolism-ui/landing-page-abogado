@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;1,400&family=Montserrat:wght@500&display=swap');
-
 .vinculacion-section {
   --vinculacion-accent: #861F2E;
   --vinculacion-background: #faf7f5;
@@ -43,7 +41,6 @@
 
 .vinculacion-modo h3 {
   color: #111111;
-  font-family: Montserrat, Raleway, sans-serif;
   letter-spacing: -.02em;
   overflow-wrap: anywhere;
 }
@@ -57,7 +54,6 @@
 
 .vinculacion-modo p {
   color: #4D4D4D;
-  font-family: Inter, Raleway, sans-serif;
 }
 
 @media (min-width: 768px) {
