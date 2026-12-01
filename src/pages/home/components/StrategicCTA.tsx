@@ -39,14 +39,14 @@ export default function StrategicCTA() {
       {/* White diagonal light beam sweeping across the banner, starts on entry */}
       <div ref={sheenRef} aria-hidden="true" className="cta-sheen"></div>
 
-      <div className="relative z-10 w-full px-4 md:px-10 lg:px-16 py-24 md:py-32">
+      <div className="relative z-10 site-container py-16 md:py-24">
         <Reveal>
-          <h2 className="font-serif font-medium text-4xl md:text-6xl lg:text-7xl leading-[1.02] text-white">
+          <h2 className="font-serif font-medium text-4xl md:text-5xl lg:text-6xl leading-[1.02] text-white">
             ¿Estás evaluando
             <br />
             una decisión importante
             <br />
-            para tu <span className="italic text-white/95">negocio?</span>
+            para tu <span className="italic text-white">negocio?</span>
           </h2>
         </Reveal>
 
@@ -59,7 +59,7 @@ export default function StrategicCTA() {
         <Reveal delay={250} className="mt-10">
           <Link
             to="?#contacto"
-            className="btn-heartbeat max-w-full whitespace-normal sm:whitespace-nowrap group inline-flex items-center gap-3 bg-warm text-brand text-[14px] font-semibold tracking-[0.2em] uppercase px-5 sm:px-8 py-4 hover:bg-brand-900 hover:text-warm transition-all duration-300"
+            className="btn-heartbeat max-w-full whitespace-normal sm:whitespace-nowrap group inline-flex items-center gap-3 bg-warm text-brand text-[13.44px] font-semibold tracking-[0.2em] uppercase px-5 sm:px-8 py-4 hover:bg-brand-900 hover:text-warm transition-all duration-300"
           >
             Conversar con nuestro equipo
             <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>

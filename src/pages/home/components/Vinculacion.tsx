@@ -1,81 +1,76 @@
+import { CalendarDays, Handshake, Layers, Users } from 'lucide-react';
 import Reveal from '@/components/base/Reveal';
+import TargetDart from './TargetDart';
+import './vinculacion.css';
 
 const modos = [
   {
-    number: '01',
-    icon: 'ri-team-line',
-    title: 'Aliados estratégicos',
-    description:
-      'GBL se integra a la operación de la empresa como aliado, una parte integrante del negocio, no un proveedor externo al que se consulta una vez tomada la decisión. Participamos activamente en las decisiones estratégicas a medida que surgen, como parte del proceso que las define.',
-  },
-  {
-    number: '02',
-    icon: 'ri-share-forward-line',
-    title: 'Tercerización de tareas o servicios',
-    description:
-      'La empresa delega en GBL la gestión completa de una o más de sus áreas internas —legal, contable, notarial o financiera—, sin necesidad de sostener esa estructura puertas adentro ni de coordinar personalmente a distintos prestadores. GBL asume la responsabilidad operativa del área tercerizada como si formara parte de la propia organización del cliente, manteniendo su autonomía e independencia. Aplica tanto a las tareas internas como a los servicios que la empresa ofrece a sus propios clientes.',
-  },
-  {
-    number: '03',
-    icon: 'ri-customer-service-2-line',
+    icon: Handshake,
     title: 'Asesoramiento externo',
     description:
-      'El cliente recurre a nosotros por consultas puntuales o proyectos específicos de carácter eventual, sin necesidad de un vínculo permanente. La empresa conserva su estructura de asesoramiento habitual y acude a GBL para una intervención acotada, con el mismo estándar de análisis interdisciplinario que aplicamos en los vínculos de largo plazo.',
+      'Analizamos la situación del cliente y elaboramos un plan de acción con las medidas recomendadas. La ejecución permanece a cargo del cliente.',
+  },
+  {
+    icon: Users,
+    title: 'Acompañamiento y co-implementación',
+    description:
+      'Nos integramos al equipo del cliente para diseñar y ejecutar soluciones de manera colaborativa.',
+  },
+  {
+    icon: TargetDart,
+    title: 'Dirección externa de proyectos',
+    description:
+      'Asumimos temporalmente la conducción de iniciativas específicas, con facultades delegadas por la dirección de la empresa.',
+  },
+  {
+    icon: CalendarDays,
+    title: 'Asesoría continua de cabecera',
+    description:
+      'Mantenemos un vínculo profesional permanente, brindando asesoramiento y acompañamiento en decisiones estratégicas y consultas recurrentes.',
+  },
+  {
+    icon: Layers,
+    title: 'Operación tercerizada (Managed Services)',
+    description:
+      'Asumimos la gestión y ejecución integral de una función o proceso empresarial mediante nuestros propios equipos y recursos, conforme al alcance y los estándares acordados.',
   },
 ];
 
 export default function Vinculacion() {
   return (
-    <section id="vinculacion" className="bg-white w-full">
-      <div className="w-full px-4 md:px-10 lg:px-16 py-20 md:py-28">
-        <Reveal>
-          <div className="flex items-center gap-4">
-            <span className="h-px w-10 bg-brand"></span>
-            <span className="text-[12.5px] tracking-[0.35em] uppercase text-brand-900/70">
-              Modos de vinculación
-            </span>
-          </div>
+    <section id="vinculacion" className="vinculacion-section w-full scroll-mt-20">
+      <div className="site-container">
+        <Reveal className="flex items-center gap-4">
+          <span className="h-0.5 w-10 bg-brand" aria-hidden="true" />
+          <span className="text-[12px] uppercase tracking-[0.35em] text-ink-gray">
+            Modos de vinculación
+          </span>
         </Reveal>
 
-        <div className="mt-10 md:mt-14 grid grid-cols-1 lg:grid-cols-12 gap-10">
-          <Reveal className="lg:col-span-7">
-            <h2 className="font-serif font-medium text-4xl md:text-6xl leading-[1.04] text-brand-900">
-              No hay una única
-              <br />
-              <span className="italic text-brand">forma de trabajo</span>{' '}
-              con GBL.
+        <div className="mt-8 grid gap-6 md:mt-10 lg:grid-cols-12 lg:items-center lg:gap-10">
+          <Reveal className="lg:col-span-6">
+            <h2 className="max-w-[19ch] font-serif text-4xl font-medium leading-[1.04] text-ink-soft md:text-6xl">
+              Cinco formas de trabajar con <span className="font-semibold text-brand">GBL.</span>
             </h2>
           </Reveal>
-          <Reveal delay={150} className="lg:col-span-5 flex lg:items-end">
-            <p className="text-base md:text-lg text-brand-900/85 font-light leading-relaxed lg:pb-2">
-              El vínculo se adapta a la necesidad concreta de cada cliente y puede sostenerse en el
-              tiempo o resolverse en una única intervención.
+          <Reveal delay={120} className="lg:col-span-6">
+            <p className="max-w-xl text-base font-light leading-relaxed text-ink-charcoal md:text-lg lg:border-l-2 lg:border-brand lg:pl-8">
+              Distintas modalidades de vinculación, pensadas para adaptarse a la naturaleza de cada
+              necesidad y al alcance de cada proyecto.
             </p>
           </Reveal>
         </div>
 
-        <div className="mt-12 md:mt-16 grid grid-cols-1 md:grid-cols-3 border border-brand/25 divide-y divide-brand/25 md:divide-y-0 md:divide-x">
-          {modos.map((modo, i) => (
-            <div key={modo.number} className="min-w-0">
-            <Reveal delay={i * 110} className="h-full">
-              <article className="group h-full bg-white p-7 md:p-9 transition-colors duration-500 hover:bg-[#E9D4D7] flex flex-col">
-                <div className="flex items-center justify-between">
-                  <span className="flex h-12 w-12 items-center justify-center border border-brand-900/15 text-brand transition-colors duration-500 group-hover:border-brand group-hover:bg-brand group-hover:text-white">
-                    <i className={`${modo.icon} text-xl`}></i>
-                  </span>
-                  <span className="font-serif text-3xl font-medium text-brand-900/35">
-                    {modo.number}
-                  </span>
-                </div>
-                <h3 className="mt-7 font-serif text-2xl font-medium text-brand-900">
-                  {modo.title}
-                </h3>
-                <p className="mt-4 text-sm text-brand-900/80 font-light leading-relaxed">
-                  {modo.description}
-                </p>
-              </article>
-            </Reveal>
-            </div>
+        <div className="vinculacion-modos">
+          {modos.map(({ icon: Icon, title, description }) => (
+            <article key={title} className="vinculacion-modo">
+              <span className="vinculacion-icon">
+                <Icon strokeWidth={1.5} aria-hidden="true" />
+              </span>
+              <h3 className="text-2xl font-medium md:text-3xl">{title}</h3>
+              <span className="vinculacion-rule" aria-hidden="true" />
+              <p className="text-sm leading-relaxed md:text-base">{description}</p>
+            </article>
           ))}
         </div>
       </div>

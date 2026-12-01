@@ -1,0 +1,23 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700&display=swap');
+
+.legal-page { background: #F5F3F0; color: #2C2C2C; font-family: Inter, sans-serif; }
+.legal-main { padding: 144px 24px 80px; }
+.legal-container { max-width: 900px; margin: 0 auto; }
+.legal-breadcrumb { color: #4D4D4D; font-size: 12.48px; line-height: 1.7; }
+.legal-page a:focus-visible { outline: 2px solid #861F2E; outline-offset: 4px; }
+.legal-main a { text-decoration: underline; text-underline-offset: 4px; }
+.legal-main a:hover { color: #861F2E; }
+.legal-header { padding: 48px 0 32px; border-bottom: 1px solid #D9D6D2; }
+.legal-accent { width: 48px; height: 3px; background: #861F2E; margin-bottom: 24px; }
+.legal-eyebrow { font: 600 11.52px/1.5 Montserrat, sans-serif; color: #861F2E; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 16px; }
+.legal-header h1 { font: 600 clamp(30.72px, 4.8vw, 46.08px)/1.18 Montserrat, sans-serif; color: #111111; }
+.legal-copy { padding-top: 36px; font-size: 15.36px; line-height: 1.75; }
+.legal-copy p + p { margin-top: 24px; }
+.legal-related { margin-top: 48px; padding-top: 36px; border-top: 1px solid #D9D6D2; }
+.legal-related h2 { font: 600 21.12px/1.35 Montserrat, sans-serif; color: #111111; }
+.legal-related ul { margin: 24px 0 32px; padding: 0; list-style: none; }
+.legal-related li + li { margin-top: 12px; }
+.legal-back { font-size: 13.44px; }
+@media (max-width: 640px) { .legal-main { padding: 120px 20px 64px; } .legal-header { padding-top: 36px; } }
+.legal-page > header { background-color: #2C2C2C; }
+.legal-page footer a:focus-visible { outline-color: #F5F3F0; }

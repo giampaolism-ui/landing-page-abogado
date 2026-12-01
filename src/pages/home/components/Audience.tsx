@@ -43,19 +43,19 @@ const grupos = [
 export default function Audience() {
   return (
     <section id="a-quienes" className="bg-brand-50 w-full">
-      <div className="w-full px-4 md:px-10 lg:px-16 py-20 md:py-28">
+      <div className="site-container home-section-space">
         <Reveal>
           <div className="flex items-center gap-4">
             <span className="h-px w-10 bg-brand"></span>
-            <span className="text-[12.5px] tracking-[0.35em] uppercase text-brand-900/70">
+            <span className="text-[12px] tracking-[0.35em] uppercase text-ink-gray">
               Segmentos
             </span>
           </div>
         </Reveal>
 
-        <div className="mt-10 md:mt-14 grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div className="mt-8 md:mt-10 grid grid-cols-1 lg:grid-cols-12 gap-10">
           <Reveal className="lg:col-span-7">
-            <h2 className="font-serif font-medium text-4xl md:text-6xl leading-[1.04] text-brand-900">
+            <h2 className="font-serif font-medium text-4xl md:text-6xl leading-[1.04] text-ink-soft">
               Segmentamos por tamaño,
               <br />
               acompañamos por
@@ -64,18 +64,18 @@ export default function Audience() {
           </Reveal>
 
           <Reveal delay={150} className="lg:col-span-5 flex lg:items-end">
-            <p className="text-base md:text-lg text-brand-900/85 font-light leading-relaxed lg:pb-2">
+            <p className="text-base md:text-lg text-ink-charcoal font-light leading-relaxed lg:pb-2">
               Adaptamos la profundidad del trabajo a la escala y la naturaleza de cada organización,
               sin importar su estadío de desarrollo.
             </p>
           </Reveal>
         </div>
 
-        <div className="mt-14 md:mt-20 grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+        <div className="mt-14 md:mt-14 grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
           {audiences.map((item, i) => (
             <Reveal key={item.title} delay={i * 140}>
-              <article className="group flex h-full flex-col bg-white">
-                <div className="relative overflow-hidden w-full aspect-[16/10] bg-brand-100">
+              <article className="home-feature-card group flex h-full flex-col border border-brand-900/10 bg-white">
+                <div className="relative overflow-hidden w-full aspect-[16/10] max-h-[22rem] bg-brand-100">
                   <ZoomImage
                     src={item.image}
                     alt={item.title}
@@ -85,23 +85,23 @@ export default function Audience() {
                   <div className="absolute inset-0 bg-brand/35"></div>
                 </div>
 
-                <div className="flex flex-1 flex-col p-7 md:p-9">
-                  <span className="text-[11.5px] tracking-[0.28em] uppercase text-brand font-medium">
+                <div className="flex flex-1 flex-col p-5 md:p-7">
+                  <span className="text-[11.04px] tracking-[0.28em] uppercase text-brand font-medium">
                     {item.subtitle}
                   </span>
 
-                  <h3 className="mt-3 font-serif text-3xl md:text-4xl font-medium text-brand-900">
+                  <h3 className="mt-3 font-serif text-2xl md:text-3xl font-medium text-ink-soft">
                     {item.title}
                   </h3>
 
                   <span className="mt-4 block h-px w-14 bg-brand"></span>
 
-                  <p className="mt-5 text-sm md:text-base text-brand-900/85 font-light leading-relaxed">
+                  <p className="mt-5 text-sm md:text-base text-ink-charcoal font-light leading-relaxed">
                     {item.description}
                   </p>
 
                   <div className="mt-auto pt-6">
-                    <Link to={`?tipo_empresa=${item.companyType}#contacto`} className="inline-flex max-w-full items-center gap-3 bg-brand px-5 py-3 text-[12.5px] font-semibold uppercase tracking-[0.15em] text-white transition-colors duration-300 hover:bg-brand-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand">
+                    <Link to={`?tipo_empresa=${item.companyType}#contacto`} className="inline-flex max-w-full items-center gap-3 bg-brand px-5 py-3 text-[12px] font-semibold uppercase tracking-[0.15em] text-white transition-colors duration-300 hover:bg-brand-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand">
                       Agendar una cita <span aria-hidden="true">→</span>
                     </Link>
                   </div>
@@ -111,12 +111,12 @@ export default function Audience() {
           ))}
         </div>
 
-        <Reveal className="mt-12 md:mt-16">
-          <div className="border border-brand-900/12 bg-white p-7 md:p-10">
+        <Reveal className="mt-12 md:mt-12">
+          <div className="border border-brand-900/12 bg-white p-5 md:p-8">
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-8 md:gap-10">
               {grupos.map((grupo) => (
                 <div key={grupo.label}>
-                  <span className="text-[12.5px] tracking-[0.28em] uppercase text-brand-900/70 font-medium">
+                  <span className="text-[12px] tracking-[0.28em] uppercase text-ink-gray font-medium">
                     {grupo.label}
                   </span>
 
@@ -124,7 +124,7 @@ export default function Audience() {
                     {grupo.items.map((item) => (
                       <li
                         key={item}
-                        className="text-sm md:text-base text-brand-900/95 font-light flex items-center gap-3"
+                        className="text-sm md:text-base text-ink-charcoal font-light flex items-center gap-3"
                       >
                         <span className="w-1.5 h-1.5 rounded-full bg-brand"></span>
                         {item}
@@ -136,7 +136,7 @@ export default function Audience() {
             </div>
 
             <div className="mt-9 w-full border-t border-brand/25 pt-7">
-            <p className="text-sm md:text-base text-brand-900/85 font-light leading-relaxed max-w-4xl">
+            <p className="text-sm md:text-base text-ink-charcoal font-light leading-relaxed max-w-4xl">
               Dentro del primer segmento, el ritmo de crecimiento y la etapa de financiación de una
               empresa tecnológica pueden catalogarla como{' '}
               <span className="text-brand font-medium">startup</span> o{' '}

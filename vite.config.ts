@@ -1,4 +1,4 @@
-import { defineConfig } from "vite";
+import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react";
 import { resolve } from "node:path";
 import AutoImport from "unplugin-auto-import/vite";
@@ -8,8 +8,13 @@ const base = process.env.BASE_PATH || "/";
 const isPreview = process.env.IS_PREVIEW ? true : false;
 //const proxyPlugins = isPreview ? [readdyJsxRuntimeProxyPlugin()] : [];
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ command, mode, isPreview: isPreviewServer }) => ({
   define: {
+    __RECAPTCHA_SITE_KEY__: JSON.stringify(
+      (command === "serve" && mode === "development" && !isPreviewServer
+        ? loadEnv(mode, __dirname, "SITE_RECAPTCHA_KEY").SITE_RECAPTCHA_KEY
+        : process.env.SITE_RECAPTCHA_KEY) || "",
+    ),
     __BASE_PATH__: JSON.stringify(base),
     __IS_PREVIEW__: JSON.stringify(isPreview),
     __READDY_PROJECT_ID__: JSON.stringify(process.env.PROJECT_ID || ""),
@@ -83,4 +88,4 @@ export default defineConfig({
     port: 3000,
     host: "0.0.0.0",
   },
-});
+}));

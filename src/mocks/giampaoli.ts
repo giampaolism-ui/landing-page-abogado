@@ -40,7 +40,7 @@ export const areas = [
     number: '01',
     name: 'Legal',
     description:
-      'Asesoría orientada a la prevención, no al litigio. Trabajamos para que el cliente no deba atravesar una instancia judicial: due diligence en procesos de M&A, diseño de mecanismos de corporate governance, estructuración societaria y contratos pensados para anticipar el conflicto antes de que ocurra. Cuando la controversia es inevitable, priorizamos vías extrajudiciales —negociación, mediación o arbitraje— reservando la instancia judicial como último recurso.',
+      "Diseña el marco jurídico de las decisiones empresariales: estructuración de negocios y sociedades, gobierno societario, arquitectura contractual, prevención y gestión de riesgos, y procesos de reorganización.",
     fields: [
       'Administrativo',
       'Aduanero',
@@ -61,7 +61,7 @@ export const areas = [
     number: '02',
     name: 'Contable',
     description:
-      'Liquidación de impuestos y presentaciones ante ARCA y demás organismos de contralor —nacionales, provinciales y municipales—, con planificación fiscal orientada a optimizar la carga tributaria dentro del marco legal vigente. Incluye análisis de cash flow y elaboración de estados contables que funcionan como base de las decisiones financieras y legales del negocio, no como mero cumplimiento formal.',
+      "Ordena la información económica de la empresa y planifica su carga tributaria. Comprende la planificación estratégica y el cumplimiento fiscal, la elaboración y análisis de información financiera, el control de gestión y el análisis económico-contable que sustenta las decisiones de la dirección.",
     fields: ['fiscalidad', 'ARCA', 'planificación fiscal', 'cash flow', 'estados contables'],
     concepts: 'información / control / decisión',
     image: '/images/area-contable.jpg',
@@ -70,7 +70,7 @@ export const areas = [
     number: '03',
     name: 'Notarial',
     description:
-      'Instrumentación pública de los actos que dotan de plena seguridad jurídica a la operación: constitución de sociedades, escrituras, actas societarias y certificaciones. Es la instancia que convierte cada decisión legal y financiera en un acto con validez formal y oponibilidad frente a terceros; el paso que transforma una decisión de negocio en un derecho plenamente exigible.',
+      "Estructuración e instrumentación jurídica de operaciones, formalización de actos societarios y patrimoniales, seguridad documental y gestión registral.",
     fields: ['sociedades', 'escrituras', 'actas societarias', 'certificaciones'],
     concepts: 'autenticidad / seguridad / validez',
     image: '/images/area-notarial.jpg',
@@ -79,7 +79,7 @@ export const areas = [
     number: '04',
     name: 'Financiera',
     description:
-      'Estructuración de financiamiento, análisis de inversión y planificación patrimonial a lo largo de todo el ciclo de vida del negocio: desde el diseño de la estructura de capital inicial hasta la evaluación de nuevas rondas de inversión, procesos de expansión o reestructuración financiera.',
+      "Evalúa y estructura la manera de financiar y hacer crecer la empresa. Comprende las finanzas corporativas, la estructuración de capital, el análisis de alternativas de financiamiento, la evaluación de inversiones, la planificación patrimonial y las estrategias de crecimiento.",
     fields: ['financiamiento', 'inversión', 'estructura de capital', 'planificación patrimonial'],
     concepts: 'análisis / proyección / sostenibilidad',
     image: '/images/area-financiera.jpg',

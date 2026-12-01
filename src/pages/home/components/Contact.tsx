@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useLocation } from 'react-router-dom';
 import Reveal from '@/components/base/Reveal';
+import Recaptcha, { type RecaptchaHandle } from '@/components/base/Recaptcha';
+import ContactBooking from './ContactBooking';
+import './contact.css';
 
 const areaOptions = [
   'Contable',
@@ -53,6 +56,7 @@ const socials = [
 ];
 
 export default function Contact() {
+  const recaptchaRef = useRef<RecaptchaHandle>(null);
   const location = useLocation();
   const areaRef = useRef<HTMLSelectElement>(null);
   const companyTypeRef = useRef<HTMLSelectElement>(null);
@@ -71,7 +75,7 @@ export default function Contact() {
 
     if (location.hash === '#contacto') {
       const frame = requestAnimationFrame(() => {
-        areaRef.current?.closest('form')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
       return () => cancelAnimationFrame(frame);
     }
@@ -125,6 +129,7 @@ export default function Contact() {
     e.preventDefault();
 
     const form = e.currentTarget;
+    if (status === 'loading') return;
     const formData = new FormData(form);
 
     const honeypot = String(formData.get('website_alt') || '').trim();
@@ -135,7 +140,13 @@ export default function Contact() {
       return;
     }
 
-    formData.delete('website_alt');
+    const token = recaptchaRef.current?.getResponse();
+    if (!token) {
+      setStatus('error');
+      setFormError('Completá la verificación «No soy un robot» antes de enviar.');
+      return;
+    }
+    formData.set('g-recaptcha-response', token);
 
     setStatus('loading');
     setFormError('');
@@ -170,84 +181,81 @@ export default function Contact() {
       setFormError(
         'Hubo un problema de conexión. Intentalo nuevamente.'
       );
+    } finally {
+      recaptchaRef.current?.reset();
     }
   };
 
   return (
-    <section id="contacto" className="bg-white w-full">
-      <div className="w-full px-4 md:px-10 lg:px-16 py-20 md:py-28">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
-          <div className="lg:col-span-5">
-            <Reveal>
+    <section id="contacto" className="contact-section">
+      <div className="contact-hero">
+        <div className="site-container contact-hero-inner">
+          <div className="contact-eyebrow"><span /> Contacto</div>
+          <h2 className="mt-5 font-serif text-4xl font-medium leading-[1.04] text-ink-soft md:text-6xl">
+            Conversemos<span className="text-brand">.</span>
+          </h2>
+          <p className="mt-4 max-w-xl text-base font-light leading-relaxed text-ink-charcoal md:text-lg">
+            Contanos brevemente qué decisión, proyecto o desafío estás evaluando. Nuestro equipo te responderá a la brevedad.
+          </p>
+        </div>
+      </div>
+      <div className="site-container contact-layout">
+        <aside className="contact-sidebar">
+          <ContactBooking />
+          <div className="contact-channels">
+            <h3>Otros canales de contacto</h3>
+            {contactChannels.map((c) => (
+              <div className="contact-channel" key={c.label}>
+                <span className="contact-channel-icon"><i className={c.icon} aria-hidden="true"></i></span>
+                <div><p className="contact-channel-label">{c.label}</p><a href={c.href}>{c.value}</a><p>{c.description}</p></div>
+              </div>
+            ))}
+            <div className="contact-channel">
+              <span className="contact-channel-icon"><i className="ri-map-pin-line" aria-hidden="true"></i></span>
+              <div><p className="contact-channel-label">Ubicación</p><strong>Rosario, Santa Fe – Argentina</strong></div>
+            </div>
+            <Reveal delay={200} className="mt-6 border-t border-brand-900/15 pt-6">
               <div className="flex items-center gap-4">
                 <span className="h-px w-10 bg-brand"></span>
-                <span className="text-[12.5px] tracking-[0.35em] uppercase text-brand-900/70">
-                  Vías de contacto
+                <span className="text-[12px] tracking-[0.35em] uppercase text-brand-900/70">
+                  Nuestras redes
                 </span>
               </div>
+
+              <div className="mt-4 flex flex-wrap items-center gap-4">
+                {socials.map((s) => (
+                  <a
+                    key={s.label}
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={s.label}
+                    title={s.label}
+                    className="social-heartbeat w-14 h-14 flex items-center justify-center border border-brand-900/15 text-brand hover:bg-brand hover:text-white transition-colors duration-300 cursor-pointer"
+                  >
+                    <i className={`${s.icon} text-2xl`}></i>
+                  </a>
+                ))}
+              </div>
             </Reveal>
-
-            <Reveal className="mt-10">
-              <h2 className="font-serif font-medium text-[clamp(2rem,9vw,3rem)] md:text-6xl lg:text-7xl text-brand-900">
-                Conversemos<span className="text-brand">.</span>
-              </h2>
-            </Reveal>
-
-            <Reveal delay={100} className="mt-6">
-              <p className="text-base md:text-lg text-brand-900/85 font-light leading-relaxed max-w-md">
-                Contanos brevemente qué decisión, proyecto o desafío estás
-                evaluando.
-              </p>
-            </Reveal>
-
-            <div className="mt-12 space-y-6">
-              {contactChannels.map((c, i) => (
-                <Reveal key={c.label} delay={i * 100}>
-                  <div className="border border-brand-900/12 bg-brand-50/50 p-6 md:p-7">
-                    <div className="flex items-center gap-4">
-                      <span className="w-11 h-11 flex items-center justify-center border border-brand-900/15 text-brand">
-                        <i className={`${c.icon} text-lg`}></i>
-                      </span>
-
-                      <div>
-                        <p className="text-[11.5px] tracking-[0.2em] uppercase text-brand-900/70">
-                          {c.label}
-                        </p>
-                        <p className="text-sm text-brand-900 mt-1">
-                          {c.value}
-                        </p>
-                      </div>
-                    </div>
-
-                    <p className="mt-4 text-sm text-brand-900/80 font-light leading-relaxed">
-                      {c.description}
-                    </p>
-
-                    <a
-                      href={c.href}
-                      className="mt-5 inline-flex items-center gap-3 whitespace-nowrap bg-brand text-white text-[12.5px] font-semibold tracking-[0.2em] uppercase px-6 py-3 hover:bg-brand-dark transition-colors duration-300"
-                    >
-                      {c.cta}
-                      <span>→</span>
-                    </a>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
           </div>
-
-          <div className="lg:col-span-7">
-            <Reveal delay={150}>
+        </aside>
+        <div className="contact-form-column">
+          <div className="contact-form-card">
+            <div className="contact-form-heading"><div><span className="contact-heading-line"/><h3>Envianos tu consulta</h3></div></div>
               <form
                 name="contacto"
                 method="POST"
                 data-netlify="true"
+                data-netlify-recaptcha="true"
+                netlify-honeypot="website_alt"
                 onSubmit={handleSubmit}
                 onInvalid={(e) => {
                   e.preventDefault();
                   e.currentTarget.querySelector<HTMLElement>(':invalid')?.focus();
                 }}
                 onReset={() => {
+                  recaptchaRef.current?.reset();
                   setMotivo('');
                   setFieldErrors({ email: '', telefono: '' });
                   setRequiredErrors({ nombre: false, mensaje: false });
@@ -256,7 +264,7 @@ export default function Contact() {
                   const phone = document.getElementById('telefono') as HTMLInputElement | null;
                   phone?.setCustomValidity('');
                 }}
-                className="w-full scroll-mt-28"
+                className="contact-form w-full scroll-mt-28"
                 noValidate={false}
               >
                 <p className="mb-6 text-xs text-brand-900/80">Los campos con * son obligatorios. Los demás son opcionales.</p>
@@ -264,9 +272,9 @@ export default function Contact() {
                   <div className="flex flex-col gap-2">
                     <label
                       htmlFor="nombre"
-                      className="text-[12.5px] tracking-[0.15em] uppercase text-black"
+                      className="text-[12px] tracking-[0.15em] uppercase text-black"
                     >
-                      Nombre <span aria-hidden="true" className="text-2xl font-bold leading-none text-brand">*</span>
+                      Nombre <span aria-hidden="true" className="text-2xl font-semibold leading-none text-brand">*</span>
                     </label>
 
                     <input
@@ -290,7 +298,7 @@ export default function Contact() {
                   <div className="flex flex-col gap-2">
                     <label
                       htmlFor="empresa"
-                      className="text-[12.5px] tracking-[0.15em] uppercase text-black"
+                      className="text-[12px] tracking-[0.15em] uppercase text-black"
                     >
                       Empresa
                     </label>
@@ -307,9 +315,9 @@ export default function Contact() {
                   <div className="flex flex-col gap-2">
                     <label
                       htmlFor="email"
-                      className="text-[12.5px] tracking-[0.15em] uppercase text-black"
+                      className="text-[12px] tracking-[0.15em] uppercase text-black"
                     >
-                      Email <span aria-hidden="true" className="text-2xl font-bold leading-none text-brand">*</span>
+                      Email <span aria-hidden="true" className="text-2xl font-semibold leading-none text-brand">*</span>
                     </label>
 
                     <input
@@ -331,7 +339,7 @@ export default function Contact() {
                   <div className="flex flex-col gap-2">
                     <label
                       htmlFor="telefono"
-                      className="text-[12.5px] tracking-[0.15em] uppercase text-black"
+                      className="text-[12px] tracking-[0.15em] uppercase text-black"
                     >
                       Teléfono
                     </label>
@@ -361,7 +369,7 @@ export default function Contact() {
 
                 <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div className="flex min-w-0 flex-col gap-2">
-                    <label htmlFor="motivo" className="text-[12.5px] tracking-[0.15em] uppercase text-brand-900/70">Motivo</label>
+                    <label htmlFor="motivo" className="text-[12px] tracking-[0.15em] uppercase text-brand-900/70">Motivo</label>
                     <select id="motivo" name="motivo" defaultValue="" onChange={(e) => setMotivo(e.target.value)} className="w-full border-b border-brand-900/20 bg-transparent py-3 text-sm text-brand-900 focus:outline-none focus:border-brand transition-colors cursor-pointer">
                       <option value="">Seleccioná un motivo</option>
                       <option value="Primera consulta">Primera consulta</option>
@@ -370,7 +378,7 @@ export default function Contact() {
                     </select>
                   </div>
                   <div className="flex min-w-0 flex-col gap-2">
-                    <label htmlFor="tipo-empresa" className="text-[12.5px] tracking-[0.15em] uppercase text-brand-900/70">Tipo de empresa</label>
+                    <label htmlFor="tipo-empresa" className="text-[12px] tracking-[0.15em] uppercase text-brand-900/70">Tipo de empresa</label>
                     <select ref={companyTypeRef} id="tipo-empresa" name="tipo_empresa" defaultValue="" onChange={() => { automaticCompanyType.current = false; }} className="w-full border-b border-brand-900/20 bg-transparent py-3 text-sm text-brand-900 focus:outline-none focus:border-brand transition-colors cursor-pointer">
                       <option value="">Seleccioná un tipo de empresa</option>
                       <option value="MiPyME">MiPyME</option>
@@ -390,7 +398,7 @@ export default function Contact() {
                 <div className="mt-8 flex flex-col gap-2">
                   <label
                     htmlFor="area"
-                    className="text-[12.5px] tracking-[0.15em] uppercase text-brand-900/70"
+                    className="text-[12px] tracking-[0.15em] uppercase text-brand-900/70"
                   >
                     ¿En qué podemos ayudarte?
                   </label>
@@ -418,9 +426,9 @@ export default function Contact() {
                 <div className="mt-8 flex flex-col gap-2">
                   <label
                     htmlFor="mensaje"
-                    className="text-[12.5px] tracking-[0.15em] uppercase text-brand-900/70"
+                    className="text-[12px] tracking-[0.15em] uppercase text-brand-900/70"
                   >
-                    Mensaje <span aria-hidden="true" className="text-2xl font-bold leading-none text-brand">*</span>
+                    Mensaje <span aria-hidden="true" className="text-2xl font-semibold leading-none text-brand">*</span>
                   </label>
 
                   <p id="mensaje-confidencialidad" className="text-xs text-brand-900/80 leading-relaxed">
@@ -469,14 +477,15 @@ export default function Contact() {
                   tabIndex={-1}
                   autoComplete="off"
                   aria-hidden="true"
-                  readOnly
                   className="hp-field"
                 />
+
+                <Recaptcha ref={recaptchaRef} />
 
                 <button
                   type="submit"
                   disabled={status === 'loading'}
-                  className="mt-8 whitespace-nowrap group inline-flex items-center gap-3 bg-brand text-white text-[14px] font-semibold tracking-[0.2em] uppercase px-8 py-4 hover:bg-brand-dark transition-colors duration-300 disabled:opacity-60"
+                  className="mt-8 whitespace-nowrap group inline-flex items-center gap-3 bg-brand text-white text-[13.44px] font-semibold tracking-[0.2em] uppercase px-8 py-4 hover:bg-brand-dark transition-colors duration-300 disabled:opacity-60"
                 >
                   {status === 'loading' ? 'Enviando...' : 'Enviar consulta'}
                   <span className="transition-transform duration-300 group-hover:translate-x-1">
@@ -497,32 +506,6 @@ export default function Contact() {
                   </p>
                 )}
               </form>
-            </Reveal>
-
-            <Reveal delay={200} className="mt-14">
-              <div className="flex items-center gap-4">
-                <span className="h-px w-10 bg-brand"></span>
-                <span className="text-[12.5px] tracking-[0.35em] uppercase text-brand-900/70">
-                  Nuestras redes
-                </span>
-              </div>
-
-              <div className="mt-6 flex items-center gap-4">
-                {socials.map((s) => (
-                  <a
-                    key={s.label}
-                    href={s.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={s.label}
-                    title={s.label}
-                    className="social-heartbeat w-14 h-14 flex items-center justify-center border border-brand-900/15 text-brand hover:bg-brand hover:text-white transition-colors duration-300 cursor-pointer"
-                  >
-                    <i className={`${s.icon} text-2xl`}></i>
-                  </a>
-                ))}
-              </div>
-            </Reveal>
           </div>
         </div>
       </div>

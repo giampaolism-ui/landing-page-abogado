@@ -5,6 +5,7 @@ import Firma from './components/Firma';
 import Audience from './components/Audience';
 import Areas from './components/Areas';
 import Vinculacion from './components/Vinculacion';
+import Prestacion from './components/Prestacion';
 import Modalidades from './components/Modalidades';
 import StrategicCTA from './components/StrategicCTA';
 import Contact from './components/Contact';
@@ -19,6 +20,7 @@ export default function Home() {
         <Audience />
         <Areas />
         <Vinculacion />
+        <Prestacion />
         <Modalidades />
         <StrategicCTA />
         <Contact />
