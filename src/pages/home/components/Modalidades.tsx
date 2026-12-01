@@ -38,7 +38,7 @@ export default function Modalidades() {
               Modalidades de contratación
             </span>
           </div>
-          <h2 className="contratacion-heading text-4xl font-medium leading-[1.04] text-ink-soft md:text-5xl xl:text-6xl">
+          <h2 className="contratacion-heading text-4xl font-medium leading-[1.04] text-ink-soft md:text-6xl">
             <span className="block text-balance">Tres modalidades de contratación</span>
             <span className="block text-brand">con GBL.</span>
           </h2>
@@ -54,9 +54,9 @@ export default function Modalidades() {
             <article key={title} className="contratacion-option">
               <Icon className="contratacion-icon" strokeWidth={1.5} aria-hidden="true" />
               <div className="contratacion-copy">
-                <h3>{title}</h3>
-                <p className="contratacion-subtitle" lang="en">{subtitle}</p>
-                <p className="contratacion-description">{description}</p>
+                <h3 className="text-2xl font-medium md:text-3xl">{title}</h3>
+                <p className="contratacion-subtitle text-sm" lang="en">{subtitle}</p>
+                <p className="contratacion-description text-sm leading-relaxed md:text-base">{description}</p>
               </div>
             </article>
           ))}

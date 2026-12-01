@@ -43,7 +43,7 @@
 
 .vinculacion-modo h3 {
   color: #111111;
-  font: 500 clamp(19.2px, 1.44vw, 24.96px) / 1.3 Montserrat, Raleway, sans-serif;
+  font-family: Montserrat, Raleway, sans-serif;
   letter-spacing: -.02em;
   overflow-wrap: anywhere;
 }
@@ -57,7 +57,7 @@
 
 .vinculacion-modo p {
   color: #4D4D4D;
-  font: 400 clamp(15.36px, 0.96vw, 17.28px) / 1.6 Inter, Raleway, sans-serif;
+  font-family: Inter, Raleway, sans-serif;
 }
 
 @media (min-width: 768px) {
@@ -115,10 +115,6 @@
   .vinculacion-icon {
     position: relative;
     margin-bottom: 26px;
-  }
-
-  .vinculacion-modo h3 {
-    font-size: clamp(23.04px, 1.344vw, 24.96px);
   }
 
   .vinculacion-rule {

@@ -26,7 +26,7 @@ export default function Prestacion() {
     <section id="prestacion" className="prestacion-section w-full scroll-mt-20">
       <div className="site-container">
         <Reveal>
-          <h2 className="prestacion-heading">
+          <h2 className="prestacion-heading text-4xl font-medium leading-[1.04] md:text-6xl">
             Modalidades de <span>prestación</span>
           </h2>
         </Reveal>
@@ -36,8 +36,8 @@ export default function Prestacion() {
             <article key={title} className="prestacion-option">
               <Icon className="prestacion-icon" strokeWidth={1.5} aria-hidden="true" />
               <div>
-                <h3>{title}</h3>
-                <p>{description}</p>
+                <h3 className="text-2xl font-medium md:text-3xl">{title}</h3>
+                <p className="text-sm leading-relaxed md:text-base">{description}</p>
               </div>
             </article>
           ))}

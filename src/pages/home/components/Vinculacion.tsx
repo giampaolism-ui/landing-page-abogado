@@ -67,9 +67,9 @@ export default function Vinculacion() {
               <span className="vinculacion-icon">
                 <Icon strokeWidth={1.5} aria-hidden="true" />
               </span>
-              <h3>{title}</h3>
+              <h3 className="text-2xl font-medium md:text-3xl">{title}</h3>
               <span className="vinculacion-rule" aria-hidden="true" />
-              <p>{description}</p>
+              <p className="text-sm leading-relaxed md:text-base">{description}</p>
             </article>
           ))}
         </div>
